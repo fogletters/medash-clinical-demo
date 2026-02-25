@@ -1,0 +1,94 @@
+/* ─── Design tokens ──────────────────────────────────────────────────────── */
+:root {
+  /* Background layers */
+  --bg-base:      #0b0f1a;
+  --bg-surface:   #111827;
+  --bg-elevated:  #1a2235;
+  --bg-card:      #1e293b;
+  --bg-hover:     #263347;
+
+  /* Borders */
+  --border:       #2a3a52;
+  --border-muted: #1e2d42;
+
+  /* Text */
+  --text-primary:   #e2e8f4;
+  --text-secondary: #94a3b8;
+  --text-muted:     #4b6080;
+
+  /* Accent */
+  --accent:         #38bdf8;
+  --accent-dim:     rgba(56, 189, 248, 0.12);
+  --accent-glow:    rgba(56, 189, 248, 0.25);
+
+  /* Status colours */
+  --green:      #34d399;
+  --green-dim:  rgba(52, 211, 153, 0.12);
+  --amber:      #fbbf24;
+  --amber-dim:  rgba(251, 191, 36, 0.12);
+  --red:        #f87171;
+  --red-dim:    rgba(248, 113, 113, 0.12);
+  --blue:       #60a5fa;
+  --blue-dim:   rgba(96, 165, 250, 0.12);
+  --teal:       #2dd4bf;
+  --coral:      #fb7185;
+
+  /* POD colour scale */
+  --pod0: #34d399;
+  --pod1: #34d399;
+  --pod2: #fbbf24;
+  --pod3: #f87171;
+  --pod-plus: #f87171;
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius:    8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow:    0 4px 16px rgba(0,0,0,0.5);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+/* ─── Reset ──────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Scrollbars ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar              { width: 5px; height: 5px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: var(--border); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover  { background: var(--text-muted); }
+
+/* ─── Utilities ──────────────────────────────────────────────────────────── */
+.mono { font-family: var(--font-mono); }
+.truncate { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ─── Recharts overrides ─────────────────────────────────────────────────── */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+}
+.recharts-tooltip-label { color: var(--text-secondary) !important; }
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical   line { stroke: var(--border-muted) !important; }
+.recharts-text { fill: var(--text-muted) !important; font-size: 11px !important; }
