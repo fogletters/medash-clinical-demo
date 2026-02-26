@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-ERAS Dashboard – Python Dev Helper
-===================================
+MeDash Dashboard – Python Dev Helper
+
 This script is a convenience wrapper. The actual frontend is served by Vite.
 
 Usage:
@@ -28,21 +28,20 @@ def run(cmd: list[str]) -> None:
 
 def check_node() -> None:
     if not shutil.which("node"):
-        print("❌  Node.js not found. Install it from https://nodejs.org/")
+        print(" Node.js not found. Install it from https://nodejs.org/")
         sys.exit(1)
     if not shutil.which("npm"):
-        print("❌  npm not found. It usually ships with Node.js.")
+        print(" npm not found. It usually ships with Node.js.")
         sys.exit(1)
 
     node_ver = subprocess.check_output(["node", "--version"]).decode().strip()
     npm_ver = subprocess.check_output(["npm", "--version"]).decode().strip()
-    print(f"✅  Node {node_ver}  |  npm {npm_ver}")
-
+    print(f" Node {node_ver}  |  npm {npm_ver}")
 
 def instructions() -> None:
     print("""
 ╔══════════════════════════════════════════════════════════╗
-║           ERAS Clinical Dashboard – Dev Setup            ║
+║         MeDash Clinical Dashboard – Dev Setup            ║
 ╚══════════════════════════════════════════════════════════╝
 
 Prerequisites
@@ -76,7 +75,7 @@ def main() -> None:
     elif command == "dev":
         check_node()
         if not os.path.isdir(os.path.join(ROOT, "node_modules")):
-            print("⚠️  node_modules not found. Running npm install first…\n")
+            print(" node_modules not found. Running npm install first…\n")
             subprocess.run(["npm", "install"], cwd=ROOT, check=True)
         run(["npm", "run", "dev"])
 
