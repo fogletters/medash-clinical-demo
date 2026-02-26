@@ -69,7 +69,7 @@ python server.py preview  # npm run preview
 ## Project Structure
 
 ```
-eras-dashboard/
+MeDash-dashboard/
 ├── index.html                  # Vite HTML entry point
 ├── vite.config.js              # Vite configuration
 ├── package.json                # npm dependencies
