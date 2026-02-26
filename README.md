@@ -1,7 +1,6 @@
 # MeDash Clinical Dashboard — Frontend Prototype
 
-A React + Vite frontend prototype for the ERAS (Enhanced Recovery After Surgery)
-colorectal pathway monitoring dashboard.
+A React + Vite frontend prototype for the MeDash dashboard.
 
 ---
 
